@@ -1,6 +1,6 @@
 The tutorial below guides you through creating a very simple ring protocol, where three roles (a, b, c) are forwarding a message to each other. 
 
-Before we start, we have to import the required libraries.  
+1. Before we start, we have to import the required libraries.  
 
 ```ocaml
 open Concur_shims (* a wrapper over the standard communication libraries (lwt and Event)*)
@@ -8,7 +8,7 @@ open Mpst (* the mpst-ocaml library *)
 open Mpst.Util (* definition for the of roles (a, b, c) and labels (msg) in the example *)
 ```
 
-1. Write down a **protocol** using  **Global Combinators**. 
+2. Write down a **protocol** using  **Global Combinators**. 
 
 ```ocaml
 let ring = gen (a --> b) msg @@ (b --> c) msg @@ (c --> a) finish
