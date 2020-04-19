@@ -1,7 +1,3 @@
-Welcome to the ocaml-mpst wiki!
-
-## ocaml-mpst in 5 minutes
-
 1. Write down a **protocol** using  **Global Combinators**. 
 
 ```ocaml
