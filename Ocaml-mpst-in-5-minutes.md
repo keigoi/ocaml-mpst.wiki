@@ -95,9 +95,11 @@ let tC =
 ```ocaml
 let () = IO.main_run @@ IO_list.iter Thread.join [tA; tB; tC]
 ```
-Open the terminal 
+3. Run the example. 
+
+Open the terminal, assuming the name of your file is ring_protocol, execute the following command:
 ```
-dune build ./ring.exe
+dune build ./ring_protocol.exe
 ```
 Congratulations! You have completed your first ocaml-mpst example. 
 The above will start three threads behaving as the participant `A` and `B`, and `C`. 
