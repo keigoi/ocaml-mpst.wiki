@@ -29,6 +29,11 @@ let sc = get_ch c ring
 ```
 
 3. Create threads for each participant!
+YOu have two option for implementing the processes. 
+Option 3.1 check __dinamically__ that channels are used linearly. 
+Option 3.2 check __statically__ that channels are used linearly. 
+
+3.1 With Dynamic linearity checks
 ```ocaml
 (* Participant A *)
 let tA =
@@ -54,26 +59,21 @@ let tC =
     let* sc = send sc#role_A#msg (str ^ " World!") in
     close sc
 ```
+* Primitive `send s#role_X#msg value` outputs  on channel `s`  to role `X`, with a message label `msg` and  _payload_ value `value`.  Expression `s#role_X#msg` is a standard _method invocation_ syntax of OCaml, chained twice in a row. It returns a _continuation channel_ which should be re-bound to the same variable `s` ensuring linearity, which is why sending is written as `let s = send s#roleX .. in `.
+* Primitive `receive s#role_W` inputs the message from role `W`. The received message will have form ```msg(val, s)`` packed inside a OCaml's _polymorphic variant_ constructor ``msg`, with payload value `val` and continuation channel `s` (again, re-binding existing channel variable `s`).
+* Primitive `close` terminates a communication channel.
+3.2 With Static linearity checks
 
 3. Run all threads. 
 ```ocaml
 let () = IO.main_run @@ IO_list.iter Thread.join [tA; tB; tC]
 ```
-
-4. Run the example 
-
-
 Open the terminal 
 ```
 dune build ./ring.exe
 ```
-
-
-It above will start three threads behaving as the participant `A` and `B`, and `C`. 
-
-* Primitive `send s#role_X#msg value` outputs  on channel `s`  to role `X`, with a message label `msg` and  _payload_ value `value`.  Expression `s#role_X#msg` is a standard _method invocation_ syntax of OCaml, chained twice in a row. It returns a _continuation channel_ which should be re-bound to the same variable `s` ensuring linearity, which is why sending is written as `let s = send s#roleX .. in `.
-* Primitive `receive s#role_W` inputs the message from role `W`. The received message will have form ```msg(val, s)`` packed inside a OCaml's _polymorphic variant_ constructor ``msg`, with payload value `val` and continuation channel `s` (again, re-binding existing channel variable `s`).
-* Primitive `close` terminates a communication channel.
+Congratulations! You have completed your first ocaml-mpst example. 
+The above will start three threads behaving as the participant `A` and `B`, and `C`. 
 
 ### Statiuc version 
 
