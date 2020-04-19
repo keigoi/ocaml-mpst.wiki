@@ -28,28 +28,37 @@ let sb = get_ch b ring
 let sc = get_ch c ring
 ```
 
-3. Run threads in parallel, one for each participant!
+3. Create threads for each participant!
 
 ```ocaml
 (* Participant A *)
-Thread.create (fun () -> 
-  let sa = send sa#role_B#msg "Hello, " in
-  let `msg(str, sa) = receive sa#role_C in
-  print_endline str;
-  close sa
-) ();;
+let tA =
+  Thread.create (fun () -> 
+    let* sa = send sa#role_B#msg "Hello, " in
+    let* `msg(str, sa) = receive sa#role_C in
+    print_endline str;
+    close as
+  ) ()
 
 (* Participant B *)
-Thread.create (fun () ->
-  let* `msg(str,sb) = receive sb#role_A in
-  let* sb = send sb#role_C#msg (str ^ "MPST") in
-  close sb
-) ();;
+let tB =
+  Thread.create (fun () ->
+    let* `msg(str,sb) = receive sb#role_A in
+    let* sb = send sb#role_C#msg (str ^ "MPST") in
+    close sb
+  ) ()
 
 (* Participant C *)
-let* `msg(str, sc) = receive sc#role_C in
-let* sc = send sc#role_A#msg (str ^ " World!") in
-close sc
+let tC = 
+  Thread.create (fun () ->
+    let* `msg(str, sc) = receive sc#role_C in
+    let* sc = send sc#role_A#msg (str ^ " World!") in
+    close sc
+```
+
+3. Run all threads. 
+```ocaml
+let () = IO.main_run @@ IO_list.iter Thread.join [tA; tB; tC]
 ```
 
 It will start two threads behaving as the participant `A` and `B`, then runs `C` in the main thread. 
