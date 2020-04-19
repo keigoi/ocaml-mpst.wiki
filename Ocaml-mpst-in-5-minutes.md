@@ -18,7 +18,7 @@ let ring = gen (a --> b) msg @@ (b --> c) msg @@ (c --> a) finish
 
   * Protocol  `(a --> b) msg` specifies a message with label `msg` is sent from `a` to `b`. Protocols are composed by applying combinator `-->` to existing protocols (possibly via OCaml's function application operator `@@`, as above).
   * Combinator `finish` denotes termination of a protocol.
-  * the function gen forces the evaluation of the combinators.  
+  * the function `gen` forces the evaluation of the combinators.  
 
 2. Extract channels for each participant (here `sa` for `A`, `sb` for `B`, and `sc` for `C`) from the protocol:
 
