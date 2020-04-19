@@ -65,11 +65,12 @@ let tC =
 
     2.  With Static linearity checks
 
+```ocaml
 (* Participant A *)
 let tA =
   Thread.create (fun () -> 
-    let%lin sa = send sa#role_B#msg "Hello, " in
-    let%lin `msg(str, sa) = receive sa#role_C in
+    let%lin sa# = send (fun x -> x#role_B#msg) "Hello, " in
+    let%lin `msg(str, #sa) = receive (fun x -> x#role_C) in
     print_endline str;
     close as
   ) ()
@@ -77,7 +78,7 @@ let tA =
 (* Participant B *)
 let tB =
   Thread.create (fun () ->
-    let%lin `msg(str,#sb) = receive sb#role_A in
+    let%lin `msg(str,#sb) = receive (fun x -> x#role_A) in
     let%lin #sb = send sb (fun x -> x#role_C#msg) (str ^ "MPST") in
     close sb
   ) ()
@@ -85,7 +86,7 @@ let tB =
 (* Participant C *)
 let tC = 
   Thread.create (fun () ->
-    let%lin `msg(str, sc) = receive sc#role_C in
+    let%lin `msg(str, #sc) = receive (fun x -> x#role_C) in
     let%lin #sc = send sc (fun x -> x#role_A#msg (str ^ " World!") in
     close sc
 ```
