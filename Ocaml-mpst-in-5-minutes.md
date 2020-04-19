@@ -11,7 +11,7 @@ open Mpst.Util (* definition for the of roles (a, b, c) and labels (msg) in the 
 2. Write down a **protocol** using  **Global Combinators**. 
 
 ```ocaml
-let ring = gen (a --> b) msg @@ (b --> c) msg @@ (c --> a) finish
+let ring = gen @@ (a --> b) msg @@ (b --> c) msg @@ (c --> a) msg finish
 ```
 
   --- This is a simple three-party ring-based protocol with _participants_ `A`, `B` and `C`, circulating messages with _label_ `msg` in this order. 
