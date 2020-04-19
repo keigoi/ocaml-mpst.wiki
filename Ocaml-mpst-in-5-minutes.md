@@ -1,8 +1,11 @@
 1. Write down a **protocol** using  **Global Combinators**. 
 
 ```ocaml
-open Mpst_light
-let ring = (a --> b) msg @@ (b --> c) msg @@ (c --> a) finish
+(* import the required libraries *)
+open Concur_shims (* import the required libraries *)
+open Mpst (* the mpst-ocaml library *)
+open Mpst.Util (* definition for the of roles (a, b, c) and labels (msg) in the example *)
+let ring = gen (a --> b) msg @@ (b --> c) msg @@ (c --> a) finish
 ```
 
   --- This is a simple three-party ring-based protocol with _participants_ `A`, `B` and `C`, circulating messages with _label_ `msg` in this order. 
@@ -12,7 +15,7 @@ let ring = (a --> b) msg @@ (b --> c) msg @@ (c --> a) finish
 
 (More combinators will be explained later.)
 
-2. Extract channels for each participants (here `sa` for `A`, `sb` for `B`, and `sc` for `C`) from the protocol:
+2. Extract channels for each participant (here `sa` for `A`, `sb` for `B`, and `sc` for `C`) from the protocol:
 
 ```ocaml
 let sa = get_ch a ring
@@ -33,14 +36,14 @@ Thread.create (fun () ->
 
 (* Participant B *)
 Thread.create (fun () ->
-  let `msg(str,sb) = receive sb#role_A in
-  let sb = send sb#role_C#msg (str ^ "MPST") in
+  let* `msg(str,sb) = receive sb#role_A in
+  let* sb = send sb#role_C#msg (str ^ "MPST") in
   close sb
 ) ();;
 
 (* Participant C *)
-let `msg(str, sc) = receive sc#role_C in
-let sc = send sc#role_A#msg (str ^ " World!") in
+let* `msg(str, sc) = receive sc#role_C in
+let* sc = send sc#role_A#msg (str ^ " World!") in
 close sc
 ```
 
@@ -51,7 +54,7 @@ It will start two threads behaving as the participant `A` and `B`, then runs `C`
 * Primitive `close` terminates a communication channel.
 
 ### 
-The above code is _session-typed_, as prescribed in the protocol `ring`  above. The all communications are deadlock-free, faithful to the protocol, and type-error free!
+The above code is _session-typed_, as prescribed in the protocol `ring`  above. All communications are deadlock-free, faithful to the protocol, and type-error free!
 
 
 Some basic notes:
