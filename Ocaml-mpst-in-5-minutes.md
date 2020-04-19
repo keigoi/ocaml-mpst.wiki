@@ -29,7 +29,6 @@ let sc = get_ch c ring
 ```
 
 3. Create threads for each participant!
-
 ```ocaml
 (* Participant A *)
 let tA =
@@ -75,6 +74,9 @@ It above will start three threads behaving as the participant `A` and `B`, and `
 * Primitive `send s#role_X#msg value` outputs  on channel `s`  to role `X`, with a message label `msg` and  _payload_ value `value`.  Expression `s#role_X#msg` is a standard _method invocation_ syntax of OCaml, chained twice in a row. It returns a _continuation channel_ which should be re-bound to the same variable `s` ensuring linearity, which is why sending is written as `let s = send s#roleX .. in `.
 * Primitive `receive s#role_W` inputs the message from role `W`. The received message will have form ```msg(val, s)`` packed inside a OCaml's _polymorphic variant_ constructor ``msg`, with payload value `val` and continuation channel `s` (again, re-binding existing channel variable `s`).
 * Primitive `close` terminates a communication channel.
+
+### Statiuc version 
+
 
 ### 
 The above code is _session-typed_, as prescribed in the protocol `ring`  above. All communications are deadlock-free, faithful to the protocol, and type-error free!
