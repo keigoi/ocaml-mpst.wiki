@@ -45,12 +45,6 @@ let tA =
       close ea
     ) ()
 
-(* let tA_bad (_:Obj.t) = Thread.create (fun () ->
- *   let `role_C(`msg((), ea)) = receive ea in
- *   let ea = ea#role_B#msg () in
- *   print_endline "A done";
- *   close ea) () *)
-
 let tB =
   Thread.create (fun () ->
       print_endline "B start";
