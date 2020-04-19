@@ -61,6 +61,13 @@ let tC =
 let () = IO.main_run @@ IO_list.iter Thread.join [tA; tB; tC]
 ```
 
+4. Run the example 
+Open th terminal 
+```
+dune build ./ring.exe
+```
+
+
 It above will start three threads behaving as the participant `A` and `B`, and `C`. 
 
 * Primitive `send s#role_X#msg value` outputs  on channel `s`  to role `X`, with a message label `msg` and  _payload_ value `value`.  Expression `s#role_X#msg` is a standard _method invocation_ syntax of OCaml, chained twice in a row. It returns a _continuation channel_ which should be re-bound to the same variable `s` ensuring linearity, which is why sending is written as `let s = send s#roleX .. in `.
