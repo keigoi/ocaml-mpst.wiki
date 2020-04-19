@@ -30,10 +30,10 @@ let sc = get_ch c ring
 
 3. Create threads for each participant!
 YOu have two option for implementing the processes. 
-Option 3.1 check __dinamically__ that channels are used linearly. 
-Option 3.2 check __statically__ that channels are used linearly. 
+* Option 1. check __dinamically__ that channels are used linearly. 
+* Option 2. check __statically__ that channels are used linearly. 
 
-3.1.  With Dynamic linearity checks
+    1.  With Dynamic linearity checks
 ```ocaml
 (* Participant A *)
 let tA =
@@ -63,7 +63,7 @@ let tC =
 * Primitive `receive s#role_W` inputs the message from role `W`. The received message will have form ```msg(val, s)`` packed inside a OCaml's _polymorphic variant_ constructor ``msg`, with payload value `val` and continuation channel `s` (again, re-binding existing channel variable `s`).
 * Primitive `close` terminates a communication channel.
 
-3.2.  With Static linearity checks
+    2.  With Static linearity checks
 
 3. Run all threads. 
 ```ocaml
