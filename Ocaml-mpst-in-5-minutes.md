@@ -103,6 +103,8 @@ dune build examples/mpst/ring_protocol.ml
 dune exec ./examples/mpst/ring_protocol.exe
 ```
 Congratulations! You have completed your first ocaml-mpst example. 
+You can go back to the [instructions](https://github.com/keigoi/ocaml-mpst/blob/master/instructions.md) page and continue with other examples. 
+
 The above will start three threads behaving as the participant `A` and `B`, and `C`. 
 
 ### 
@@ -113,3 +115,4 @@ Some basic notes:
 
 * In a protocol `(x --> y) msg @@ cont`, `-->` is a 4-ary operator taking an output role  `x`, input role `y`, message label `msg` and continuation `cont`, where `@@` is a function application operator (equivalent to `$` in Haskell).
 * Output expression  `send s#role_X#msg value`  is parsed as `((send (s#role_X#msg)) value)`.
+
