@@ -95,7 +95,7 @@ let tC =
 ```ocaml
 let () = IO.main_run @@ IO_list.iter Thread.join [tA; tB; tC]
 ```
-3. Run the example. 
+4. Run the example. 
 
 Open the terminal, assuming the name of your file is ring_protocol, execute the following command:
 ```
