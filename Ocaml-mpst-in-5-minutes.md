@@ -24,9 +24,9 @@ let ring = gen @@ (a --> b) msg @@ (b --> c) msg @@ (c --> a) msg finish
 2. Extract channels for each participant (here `sa` for `A`, `sb` for `B`, and `sc` for `C`) from the protocol:
 
 ```ocaml
-let sa = get_ch a ring
-let sb = get_ch b ring
-let sc = get_ch c ring
+let ea = get_ch a ring
+let eb = get_ch b ring
+let ec = get_ch c ring
 ```
 
 3. Create threads for each participant!
@@ -36,29 +36,38 @@ You have two option for implementing the processes.
 
     1.  With Dynamic linearity checks
 ```ocaml
-(* Participant A *)
 let tA =
-  Thread.create (fun () -> 
-    let* sa = send sa#role_B#msg "Hello, " in
-    let* `msg(str, sa) = receive sa#role_C in
-    print_endline str;
-    close as
-  ) ()
+  Thread.create (fun () ->
+      print_endline "A start";
+      let* ea = send (ea#role_B#msg) () in
+      let* `msg((), ea) = receive (ea#role_C) in
+      print_endline "A done";
+      close ea
+    ) ()
 
-(* Participant B *)
+(* let tA_bad (_:Obj.t) = Thread.create (fun () ->
+ *   let `role_C(`msg((), ea)) = receive ea in
+ *   let ea = ea#role_B#msg () in
+ *   print_endline "A done";
+ *   close ea) () *)
+
 let tB =
   Thread.create (fun () ->
-    let* `msg(str,sb) = receive sb#role_A in
-    let* sb = send sb#role_C#msg (str ^ "MPST") in
-    close sb
-  ) ()
+      print_endline "B start";
+      let* `msg((), eb) = receive (eb#role_A) in
+      let* eb = send (eb#role_C#msg) () in
+      print_endline "B done";
+      close eb
+    ) ()
 
-(* Participant C *)
-let tC = 
+let tC =
   Thread.create (fun () ->
-    let* `msg(str, sc) = receive sc#role_C in
-    let* sc = send sc#role_A#msg (str ^ " World!") in
-    close sc
+      print_endline "C start";
+      let* `msg((), ec) = receive (ec#role_B) in
+      let* ec = send (ec#role_A#msg) () in
+      print_endline "C done";
+      close ec
+    ) ()
 ```
 * Primitive `send s#role_X#msg value` outputs  on channel `s`  to role `X`, with a message label `msg` and  _payload_ value `value`.  Expression `s#role_X#msg` is a standard _method invocation_ syntax of OCaml, chained twice in a row. It returns a _continuation channel_ which should be re-bound to the same variable `s` ensuring linearity, which is why sending is written as `let s = send s#roleX .. in `.
 * Primitive `receive s#role_W` inputs the message from role `W`. The received message will have form ```msg(val, s)`` packed inside a OCaml's _polymorphic variant_ constructor ``msg`, with payload value `val` and continuation channel `s` (again, re-binding existing channel variable `s`).
@@ -70,26 +79,26 @@ let tC =
 (* Participant A *)
 let tA =
   Thread.create (fun () -> 
-    let%lin sa# = send (fun x -> x#role_B#msg) "Hello, " in
-    let%lin `msg(str, #sa) = receive (fun x -> x#role_C) in
+    let%lin ea# = send (fun x -> x#role_B#msg) "Hello, " in
+    let%lin `msg(str, #ea) = receive (fun x -> x#role_C) in
     print_endline str;
-    close as
+    close es
   ) ()
 
 (* Participant B *)
 let tB =
   Thread.create (fun () ->
-    let%lin `msg(str,#sb) = receive (fun x -> x#role_A) in
-    let%lin #sb = send sb (fun x -> x#role_C#msg) (str ^ "MPST") in
-    close sb
+    let%lin `msg(str,#eb) = receive (fun x -> x#role_A) in
+    let%lin #eb = send eb (fun x -> x#role_C#msg) (str ^ "MPST") in
+    close eb
   ) ()
 
 (* Participant C *)
 let tC = 
   Thread.create (fun () ->
-    let%lin `msg(str, #sc) = receive (fun x -> x#role_C) in
-    let%lin #sc = send sc (fun x -> x#role_A#msg (str ^ " World!") in
-    close sc
+    let%lin `msg(str, #ec) = receive (fun x -> x#role_C) in
+    let%lin #ec = send ec (fun x -> x#role_A#msg (str ^ " World!") in
+    close ec
 ```
 
 3. Run all threads. 
