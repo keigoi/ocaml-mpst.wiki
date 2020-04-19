@@ -100,8 +100,8 @@ let () = IO.main_run @@ IO_list.iter Thread.join [tA; tB; tC]
 * Open the dune file and add a new executable entry to it: 
 ```
 (executable
- (name ring)
- (modules ring)
+ (name ring_protocol)
+ (modules ring_protocol)
  (libraries mpst))
 ```
 * Open the terminal, assuming the name of your file is ring_protocol.ml, execute the following command:
