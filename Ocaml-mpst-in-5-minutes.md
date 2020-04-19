@@ -103,7 +103,7 @@ dune build examples/mpst/ring_protocol.ml
 dune exec ./examples/mpst/ring_protocol.exe
 ```
 Congratulations! You have completed your first ocaml-mpst example. 
-You can go back to the [instructions](https://github.com/keigoi/ocaml-mpst/blob/master/instructions.md) page and continue with other examples. 
+You can go back to the [instructions](https://github.com/keigoi/ocaml-mpst/blob/master/instructions.md#step-1-getting-to-know-the-library) page and continue with other examples. 
 
 The above will start three threads behaving as the participant `A` and `B`, and `C`. 
 
