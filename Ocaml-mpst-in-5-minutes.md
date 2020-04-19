@@ -33,7 +33,7 @@ YOu have two option for implementing the processes.
 Option 3.1 check __dinamically__ that channels are used linearly. 
 Option 3.2 check __statically__ that channels are used linearly. 
 
-3.1 With Dynamic linearity checks
+3.1.  With Dynamic linearity checks
 ```ocaml
 (* Participant A *)
 let tA =
@@ -62,7 +62,8 @@ let tC =
 * Primitive `send s#role_X#msg value` outputs  on channel `s`  to role `X`, with a message label `msg` and  _payload_ value `value`.  Expression `s#role_X#msg` is a standard _method invocation_ syntax of OCaml, chained twice in a row. It returns a _continuation channel_ which should be re-bound to the same variable `s` ensuring linearity, which is why sending is written as `let s = send s#roleX .. in `.
 * Primitive `receive s#role_W` inputs the message from role `W`. The received message will have form ```msg(val, s)`` packed inside a OCaml's _polymorphic variant_ constructor ``msg`, with payload value `val` and continuation channel `s` (again, re-binding existing channel variable `s`).
 * Primitive `close` terminates a communication channel.
-3.2 With Static linearity checks
+
+3.2.  With Static linearity checks
 
 3. Run all threads. 
 ```ocaml
@@ -74,9 +75,6 @@ dune build ./ring.exe
 ```
 Congratulations! You have completed your first ocaml-mpst example. 
 The above will start three threads behaving as the participant `A` and `B`, and `C`. 
-
-### Statiuc version 
-
 
 ### 
 The above code is _session-typed_, as prescribed in the protocol `ring`  above. All communications are deadlock-free, faithful to the protocol, and type-error free!
