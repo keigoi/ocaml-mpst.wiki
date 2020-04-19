@@ -97,8 +97,8 @@ let tC =
 let () = IO.main_run @@ IO_list.iter Thread.join [tA; tB; tC]
 ```
 4. Run the example. 
-
-Open the terminal, assuming the name of your file is ring_protocol.ml, execute the following command:
+* Open the dune file and add a new entry to it: ring_protocol.exe
+* Open the terminal, assuming the name of your file is ring_protocol.ml, execute the following command:
 ```
 dune build examples/mpst/ring_protocol.ml
 dune exec ./examples/mpst/ring_protocol.exe
