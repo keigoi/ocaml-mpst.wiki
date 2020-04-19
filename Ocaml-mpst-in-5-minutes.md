@@ -62,7 +62,9 @@ let () = IO.main_run @@ IO_list.iter Thread.join [tA; tB; tC]
 ```
 
 4. Run the example 
-Open th terminal 
+
+
+Open the terminal 
 ```
 dune build ./ring.exe
 ```
