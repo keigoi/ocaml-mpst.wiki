@@ -6,6 +6,7 @@ The tutorial below guides you through creating a very simple ring protocol, wher
 open Concur_shims (* a wrapper over the standard communication libraries (lwt and Event)*)
 open Mpst (* the mpst-ocaml library *)
 open Mpst.Util (* definition for the of roles (a, b, c) and labels (msg) in the example *)
+let (let*) = IO.bind  (* needed for the monadic send, receive *)
 ```
 
 2. Write down a **protocol** using  **Global Combinators**. 
@@ -29,7 +30,7 @@ let sc = get_ch c ring
 ```
 
 3. Create threads for each participant!
-YOu have two option for implementing the processes. 
+You have two option for implementing the processes. 
 * Option i. checks __dinamically__ that channels are used linearly. 
 * Option ii. checks __statically__ that channels are used linearly. 
 
