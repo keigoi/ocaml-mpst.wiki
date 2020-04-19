@@ -30,8 +30,8 @@ let sc = get_ch c ring
 
 3. Create threads for each participant!
 YOu have two option for implementing the processes. 
-* Option 1. check __dinamically__ that channels are used linearly. 
-* Option 2. check __statically__ that channels are used linearly. 
+* Option i. checks __dinamically__ that channels are used linearly. 
+* Option ii. checks __statically__ that channels are used linearly. 
 
     1.  With Dynamic linearity checks
 ```ocaml
