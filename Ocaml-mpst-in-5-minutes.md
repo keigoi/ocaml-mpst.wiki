@@ -100,7 +100,7 @@ let tC =
 let () = IO.main_run @@ IO_list.iter Thread.join [tA; tB; tC]
 ```
 4. Run the example. 
-* Open the dune file and add a new executable entry to it: 
+* Open the dune file (/examples/mpst/dune) and add a new executable entry to it: 
 ```
 (executable
  (name ring_protocol)
